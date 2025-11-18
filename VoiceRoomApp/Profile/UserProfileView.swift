@@ -46,7 +46,7 @@ private struct ProfileHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 16) {
-                Image(user.avatarImageName)
+                Image(systemName: "person.crop.circle.fill")
                     .resizable()
                     .frame(width: 96, height: 96)
                     .clipShape(Circle())

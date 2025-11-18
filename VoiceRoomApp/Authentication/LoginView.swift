@@ -8,12 +8,7 @@ struct LoginView: View {
         ZStack {
             AppColors.backgroundDark.ignoresSafeArea()
 
-            // Background Image
-            Image("login-background")
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .ignoresSafeArea()
-                .opacity(0.1)
+            // Background is now part of the dark theme
 
             VStack {
                 Spacer()
@@ -67,9 +62,9 @@ struct LoginView: View {
 
                 // Social Logins
                 HStack(spacing: 24) {
-                    SocialLoginButton(imageName: "google-logo")
-                    SocialLoginButton(imageName: "facebook-logo")
-                    SocialLoginButton(imageName: "apple-logo")
+                    SocialLoginButton(iconName: "g.circle.fill")
+                    SocialLoginButton(iconName: "f.circle.fill")
+                    SocialLoginButton(iconName: "apple.logo")
                 }
 
                 Spacer()
@@ -92,13 +87,12 @@ struct LoginView: View {
 }
 
 struct SocialLoginButton: View {
-    let imageName: String
+    let iconName: String
     var body: some View {
         Button(action: {}) {
-            Image(imageName)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 28, height: 28)
+            Image(systemName: iconName)
+                .font(.title)
+                .foregroundColor(.white)
                 .frame(width: 56, height: 56)
                 .background(AppColors.white10)
                 .clipShape(Circle())

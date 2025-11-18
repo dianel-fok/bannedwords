@@ -99,52 +99,6 @@ private struct TabsView: View {
     }
 }
 
-private struct BannerCarouselView: View {
-    let items: [BannerItem]
-
-    var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                ForEach(items) { item in
-                    BannerCardView(item: item)
-                }
-            }
-            .padding(.horizontal)
-        }
-    }
-}
-
-private struct BannerCardView: View {
-    let item: BannerItem
-
-    var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            Image(item.imageName)
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .frame(width: 280, height: 140)
-                .overlay(
-                    LinearGradient(
-                        gradient: Gradient(colors: [.clear, .black.opacity(0.6)]),
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-
-            VStack(alignment: .leading) {
-                Text(item.title)
-                    .font(AppFonts.display(size: 18, weight: .bold))
-                    .foregroundColor(.white)
-                Text(item.subtitle)
-                    .font(AppFonts.display(size: 14))
-                    .foregroundColor(AppColors.textWhite80)
-            }
-            .padding()
-        }
-        .frame(width: 280, height: 140)
-        .cornerRadius(16)
-    }
-}
 
 private struct RoomListView: View {
     let rooms: [Room]
@@ -166,8 +120,7 @@ private struct RoomCardView: View {
     var body: some View {
         VStack(spacing: 12) {
             HStack(spacing: 12) {
-                Image(room.coverImageName)
-                    .resizable()
+                AppColors.primary.opacity(0.5)
                     .frame(width: 96, height: 96)
                     .cornerRadius(12)
 
@@ -205,8 +158,8 @@ private struct RoomCardView: View {
             HStack {
                 // Avatar Stack
                 HStack(spacing: -8) {
-                    ForEach(room.hostAvatars, id: \.self) { avatar in
-                        Image(avatar)
+                    ForEach(0..<room.hostAvatarCount, id: \.self) { index in
+                        Image(systemName: "person.crop.circle.fill")
                             .resizable()
                             .frame(width: 24, height: 24)
                             .clipShape(Circle())

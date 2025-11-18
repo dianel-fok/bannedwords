@@ -9,7 +9,6 @@ struct User {
     let following: Int
     let followers: String // Using String to represent "15.8K"
     let likes: String     // Using String to represent "98K"
-    let avatarImageName: String
     let nobleLevel: Int
 }
 

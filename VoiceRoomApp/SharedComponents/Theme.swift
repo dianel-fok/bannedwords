@@ -39,6 +39,6 @@ extension Color {
 
 struct AppFonts {
     static func display(size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        return .custom("Plus Jakarta Sans", size: size).weight(weight)
+        return .system(size: size, weight: weight)
     }
 }

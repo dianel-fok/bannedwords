@@ -2,8 +2,8 @@ import SwiftUI
 
 struct MockData {
     static let bannerItems: [BannerItem] = [
-        BannerItem(title: "Star Host of the Week", subtitle: "Discover the most charming voice", imageName: "banner-1"),
-        BannerItem(title: "Hot Gaming Event", subtitle: "Join the team and win big", imageName: "banner-2")
+        BannerItem(title: "Star Host of the Week", subtitle: "Discover the most charming voice"),
+        BannerItem(title: "Hot Gaming Event", subtitle: "Join the team and win big")
     ]
 
     static let recommendedRooms: [Room] = [
@@ -14,8 +14,7 @@ struct MockData {
             description: "Chill session and fun party games.",
             onlineCount: 987,
             isLocked: true,
-            hostAvatars: ["avatar-1", "avatar-2", "avatar-3"],
-            coverImageName: "room-1"
+            hostAvatarCount: 3
         ),
         Room(
             category: "Music",
@@ -24,8 +23,7 @@ struct MockData {
             description: "Share your favorite songs with us.",
             onlineCount: 1200,
             isLocked: false,
-            hostAvatars: ["avatar-4", "avatar-5"],
-            coverImageName: "room-2"
+            hostAvatarCount: 2
         ),
         Room(
             category: "Chit-Chat",
@@ -34,18 +32,17 @@ struct MockData {
             description: "A place to relax and hang out.",
             onlineCount: 643,
             isLocked: false,
-            hostAvatars: ["avatar-6", "avatar-7", "avatar-8"],
-            coverImageName: "room-3"
+            hostAvatarCount: 3
         )
     ]
 
     static let featuredGames: [Game] = [
-        Game(title: "Ludo Stars", imageName: "game-1"),
-        Game(title: "Carrom Kings", imageName: "game-2"),
-        Game(title: "Pyramid's Treasure", imageName: "game-3"),
-        Game(title: "Oasis Poker", imageName: "game-4"),
-        Game(title: "Desert Dash", imageName: "game-5"),
-        Game(title: "Sultan's Quest", imageName: "game-6")
+        Game(title: "Ludo Stars"),
+        Game(title: "Carrom Kings"),
+        Game(title: "Pyramid's Treasure"),
+        Game(title: "Oasis Poker"),
+        Game(title: "Desert Dash"),
+        Game(title: "Sultan's Quest")
     ]
 
     static let userProfile = User(
@@ -56,7 +53,6 @@ struct MockData {
         following: 1205,
         followers: "15.8K",
         likes: "98K",
-        avatarImageName: "avatar-karim",
         nobleLevel: 5
     )
 

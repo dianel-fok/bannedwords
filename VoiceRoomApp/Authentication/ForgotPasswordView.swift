@@ -7,12 +7,6 @@ struct ForgotPasswordView: View {
         ZStack {
             AppColors.backgroundDark.ignoresSafeArea()
 
-            Image("login-background")
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .ignoresSafeArea()
-                .opacity(0.1)
-
             VStack {
                 // Header
                 Text("Forgot Password")

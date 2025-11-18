@@ -31,7 +31,7 @@ struct GamesHomeView: View {
 private struct HeaderView: View {
     var body: some View {
         HStack {
-            Image("avatar-1") // Using a mock avatar
+            Image(systemName: "person.crop.circle.fill")
                 .resizable()
                 .frame(width: 40, height: 40)
                 .clipShape(Circle())
@@ -96,10 +96,7 @@ private struct GameCardView: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            Image(game.imageName)
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .frame(height: 210)
+            AppColors.primary.opacity(0.5)
                  .overlay(
                     LinearGradient(
                         gradient: Gradient(colors: [.clear, .black.opacity(0.8)]),
